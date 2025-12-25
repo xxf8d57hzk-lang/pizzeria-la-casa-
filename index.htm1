@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA CASA | Pizzeria Artisanale Saint-Nazaire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B00;
+            --dark: #0f172a;
+        }
+        body { font-family: 'Roboto', sans-serif; background-color: var(--dark); color: white; }
+        h1, h2, h3, .font-oswald { font-family: 'Oswald', sans-serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .hero-gradient {
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .food-card {
+            background: #1e293b;
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .food-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: border-color 0.3s ease;
+        }
+        .testimonial-card:hover {
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <!-- Icône pizza et nom LA CASA -->
+                <div class="text-2xl font-bold tracking-tighter text-white flex items-center gap-3">
+                    <i class="fas fa-pizza-slice text-[#FF6B00]"></i>
+                    <span class="font-oswald tracking-widest uppercase">La Casa</span>
+                </div>
+            </div>
+            <div class="flex space-x-8 text-sm uppercase font-bold tracking-widest">
+                <a href="#accueil" class="hover:text-[#FF6B00] transition">Accueil</a>
+                <a href="#menu" class="hover:text-[#FF6B00] transition">La Carte</a>
+                <a href="#avis" class="hover:text-[#FF6B00] transition">Avis</a>
+                <a href="#contact" class="hover:text-[#FF6B00] transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section Héros -->
+    <section id="accueil" class="hero-gradient h-screen flex items-center justify-center text-center px-6">
+        <div class="max-w-4xl">
+            <div class="flex flex-wrap justify-center gap-4 md:gap-8 mb-8 text-sm font-bold uppercase tracking-wider text-gray-200">
+                <div class="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/10">
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <span>4.8/5 sur Google</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/10">
+                    <i class="fas fa-leaf text-green-500"></i>
+                    <span>Produits Frais Locaux</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/10">
+                    <i class="fas fa-fire-alt text-[#FF6B00]"></i>
+                    <span>Cuisson Traditionnelle</span>
+                </div>
+            </div>
+
+            <span class="text-[#FF6B00] font-bold tracking-[0.3em] uppercase mb-4 block">Authentique Pizzeria</span>
+            <h1 class="text-6xl md:text-8xl font-bold leading-none uppercase">L'Italie à <br><span class="text-[#FF6B00]">Saint-Nazaire</span></h1>
+        </div>
+    </section>
+
+    <!-- Section Menu -->
+    <section id="menu" class="py-24 bg-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold uppercase mb-4">La Carte</h2>
+                <div class="w-20 h-1 bg-[#FF6B00] mx-auto mb-6"></div>
+                <p class="text-xl md:text-2xl text-orange-400 max-w-2xl mx-auto font-serif italic leading-relaxed">
+                    <i class="fas fa-heart text-xs align-middle mr-2"></i>
+                    Sélection de nos meilleures créations préparées avec amour
+                    <i class="fas fa-heart text-xs align-middle ml-2"></i>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Pizza Margherita -->
+                <div class="food-card">
+                    <img src="https://s1.qwant.com/thumbr/474x315/0/8/2e75aa3f5b44e48124d297a8256baa58259e5d4dbad5b9f4b39818a25ba839/OIP.6BiuaCD5kyK1Yz3CevQIwAHaE7.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.6BiuaCD5kyK1Yz3CevQIwAHaE7%3Fpid%3DApi&q=0&b=1&p=0&a=0" alt="Pizza Margherita" class="food-image">
+                    <div class="card-content">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold uppercase tracking-tight">Margherita</h3>
+                            <span class="text-[#FF6B00] font-bold">10€</span>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Sauce tomate maison, mozzarella fior di latte, basilic frais et huile d'olive extra vierge.</p>
+                    </div>
+                </div>
+
+                <!-- Pizza Quatre Fromages -->
+                <div class="food-card">
+                    <img src="https://s2.qwant.com/thumbr/474x355/5/9/a3dc708cc936890d30273e4f63ad69efc95927f537d5d2f5093e096054e258/OIP.6F0SiW1uE9cb07_jAMhYNwHaFj.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.6F0SiW1uE9cb07_jAMhYNwHaFj%3Fpid%3DApi&q=0&b=1&p=0&a=0" alt="Pizza Quatre Fromages" class="food-image">
+                    <div class="card-content">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold uppercase tracking-tight">4 Fromages</h3>
+                            <span class="text-[#FF6B00] font-bold">16€</span>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Mozzarella, chèvre onctueux, gorgonzola fondant et copeaux de parmesan.</p>
+                    </div>
+                </div>
+
+                <!-- Pizza Spéciale (La Casa) -->
+                <div class="food-card">
+                    <img src="https://s2.qwant.com/thumbr/474x308/f/5/a0159ae2df28890bd2f44ae2b72539b47fa1f2fd9ace6b9eb7d5efbf87f2d5/OIP.qysp6NAnAsat0CPRvLxtXAHaE0.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.qysp6NAnAsat0CPRvLxtXAHaE0%3Fpid%3DApi&q=0&b=1&p=0&a=0" alt="Pizza La Casa" class="food-image">
+                    <div class="card-content">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold uppercase tracking-tight">La Casa</h3>
+                            <span class="text-[#FF6B00] font-bold">18€</span>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Crème de truffe blanche, mozzarella, jambon cru de pays et roquette fraîche.</p>
+                    </div>
+                </div>
+
+                <!-- Panozo Original -->
+                <div class="food-card">
+                    <img src="https://s2.qwant.com/thumbr/474x316/6/2/4a939e9931db136d579ba56104d1bb43f3240bcf52914f1715173464af71df/OIP.M91kcWSAEiM6qoWAvH5UXgHaE8.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.M91kcWSAEiM6qoWAvH5UXgHaE8%3Fpid%3DApi&q=0&b=1&p=0&a=0" alt="Panozo Italien" class="food-image">
+                    <div class="card-content">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold uppercase tracking-tight">Panozo Original</h3>
+                            <span class="text-[#FF6B00] font-bold">12€</span>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Pain à pizza cuit minute, garni de poulet mariné, crudités et frites croustillantes.</p>
+                    </div>
+                </div>
+
+                <!-- Burger Gourmet -->
+                <div class="food-card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Burger" class="food-image">
+                    <div class="card-content">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold uppercase tracking-tight">Burger Gourmet</h3>
+                            <span class="text-[#FF6B00] font-bold">17€</span>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Steak haché frais, cheddar mature, oignons confits maison et frites fraîches.</p>
+                    </div>
+                </div>
+
+                <!-- Tiramisu Maison -->
+                <div class="food-card">
+                    <img src="https://s2.qwant.com/thumbr/474x316/6/4/d6315a4b26d6fd775ad0d9d0e17a8d127a3d8ce2007810ecfa9196efa14ea0/OIP.J__zr5QMc6p3voynKAnzbQHaE8.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.J__zr5QMc6p3voynKAnzbQHaE8%3Fpid%3DApi&q=0&b=1&p=0&a=0" alt="Tiramisu" class="food-image">
+                    <div class="card-content">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold uppercase tracking-tight">Tiramisu Maison</h3>
+                            <span class="text-[#FF6B00] font-bold">6€</span>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Le classique italien : biscuits imbibés au café, mascarpone onctueux et cacao.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Avis Google -->
+    <section id="avis" class="py-24 bg-slate-950">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold uppercase mb-4">Ce que disent nos clients</h2>
+            <div class="w-16 h-1 bg-[#FF6B00] mx-auto mb-12"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                <!-- Avis 1 -->
+                <div class="testimonial-card p-8 rounded-2xl flex flex-col h-full">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6 flex-grow">"Excellent accueil, personnel souriant et réactif. Les pizzas sont excellentes, la pâte est fine et croustillante. Je recommande vivement !"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center font-bold text-[#FF6B00]">N</div>
+                        <div>
+                            <span class="block font-bold">Nicolas</span>
+                            <span class="text-xs text-gray-500 uppercase tracking-widest">Avis Google</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avis 2 -->
+                <div class="testimonial-card p-8 rounded-2xl flex flex-col h-full border-primary/40">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6 flex-grow">"La meilleure pizzeria de Saint-Nazaire pour moi. Les produits sont frais, le service est rapide et l'équipe est top. Le Panozo est une tuerie !"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center font-bold text-[#FF6B00]">M</div>
+                        <div>
+                            <span class="block font-bold">Mélanie</span>
+                            <span class="text-xs text-gray-500 uppercase tracking-widest">Avis Google</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avis 3 -->
+                <div class="testimonial-card p-8 rounded-2xl flex flex-col h-full">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6 flex-grow">"Un régal ! Pâte à pizza artisanale, garniture généreuse et de qualité. On sent le savoir-faire. Je reviendrai sans hésiter."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center font-bold text-[#FF6B00]">J</div>
+                        <div>
+                            <span class="block font-bold">Julien</span>
+                            <span class="text-xs text-gray-500 uppercase tracking-widest">Avis Google</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12">
+                <a href="https://www.google.com/search?q=La+Casa+Saint-Nazaire+avis" target="_blank" class="text-[#FF6B00] hover:text-white transition text-sm font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                    Voir plus d'avis sur Google <i class="fas fa-external-link-alt text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Infos -->
+    <footer id="contact" class="py-24 bg-slate-950 border-t border-white/5">
+        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-16">
+            <div>
+                <h4 class="text-xl font-bold text-[#FF6B00] uppercase tracking-widest mb-6">Nous trouver</h4>
+                <p class="text-gray-400 leading-loose">
+                    100 Avenue du Général de Gaulle<br>
+                    44600 Saint-Nazaire<br>
+                    <span class="text-white font-bold">02 53 19 76 55</span>
+                </p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold text-[#FF6B00] uppercase tracking-widest mb-6">Horaires</h4>
+                <ul class="text-gray-400 space-y-2">
+                    <li class="flex justify-between"><span>Mar - Sam</span> <span class="text-white">11:30 - 22:30</span></li>
+                    <li class="flex justify-between"><span>Dimanche</span> <span class="text-white">18:00 - 22:30</span></li>
+                    <li class="flex justify-between border-t border-white/5 pt-2 mt-2"><span>Lundi</span> <span class="text-red-500 font-bold uppercase text-xs">Fermé</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold text-[#FF6B00] uppercase tracking-widest mb-6">Suivez-nous</h4>
+                <div class="flex gap-4">
+                    <a href="https://www.instagram.com/lacasa_saintnazaire/" target="_blank" class="w-12 h-12 bg-white/5 flex items-center justify-center rounded-full hover:bg-[#FF6B00] transition group">
+                        <i class="fab fa-instagram group-hover:scale-110 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-20 pt-8 border-t border-white/5 text-center text-gray-500 text-sm uppercase tracking-tighter">
+            © 2025 LA CASA - Pizzeria Artisanale. Tous droits réservés.
+        </div>
+    </footer>
+
+</body>
+</html>
